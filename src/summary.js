@@ -18,6 +18,11 @@ export function formatNumber(value, digits = 2) {
   }).format(value);
 }
 
+export function formatUsdFromCents(value) {
+  const amount = (Number(value) || 0) / 100;
+  return `$${amount.toFixed(2)}`;
+}
+
 export function formatDateTime(value, timeZone) {
   const date = typeof value === "string" ? new Date(value) : value;
   return new Intl.DateTimeFormat("en-GB", {
@@ -114,11 +119,8 @@ export function buildNewGiveawayMessage(giveaway, timeZone) {
 export function buildCompletedGiveawayMessage(record, timeZone) {
   return [
     "Saatlik Skinflow cekilisi bitti",
-    `Urun: ${record.itemName}`,
-    `Bitis: ${formatDateTime(record.endAt, timeZone)}`,
+    `Urun: ${record.itemName} (${formatUsdFromCents(record.giveawayOffered)})`,
     `Katilan kisi: ${formatNumber(record.participantsAtExpiry, 0)}`,
-    `Girilen toplam bilet: ${formatNumber(record.enteredTicketsAtExpiry, 0)}`,
-    `Kisi basi bilet: ${formatNumber(record.ticketsPerPerson)}`,
-    `Minimum giris: ${formatNumber(record.minTicketEntry, 0)} bilet`
+    `Girilen toplam bilet: ${formatNumber(record.enteredTicketsAtExpiry, 0)}`
   ].join("\n");
 }
